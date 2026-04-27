@@ -1,0 +1,186 @@
+# Forex Trading Bot Configuration
+
+trading:
+  mode: paper # paper | live
+  broker: oanda # oanda | alpaca
+  account_balance: 10000
+  max_risk_per_trade: 0.01 # 1%
+  max_concurrent_trades: 3
+  daily_drawdown_limit: 0.05 # 5%
+  correlation_threshold: 0.7 # Don't trade correlated pairs simultaneously
+
+# Forex pairs to trade
+pairs:
+  - EUR/USD
+  - GBP/USD
+  - USD/JPY
+  - AUD/USD
+  - USD/CAD
+
+# Paper trading mode settings
+paper_trading:
+  use_historical_data: true
+  start_date: "2023-01-01"
+  end_date: "2024-01-01"
+
+# Live trading unlock requirements
+live_trading_unlock:
+  min_win_rate: 0.85
+  min_sharpe: 1.5
+  min_trades_sample: 200
+  min_backtest_years: 3
+
+# Data feed settings
+data_feed:
+  timeframes:
+    - M1
+    - M5
+    - M15
+    - H1
+    - H4
+    - D1
+  candles_to_fetch: 500
+  websocket_enabled: true
+  db_type: sqlite # sqlite | postgresql
+  db_path: data/forex_data.db
+
+# API Credentials (use environment variables in production!)
+apis:
+  oanda:
+    account_id: "${OANDA_ACCOUNT_ID}"
+    api_key: "${OANDA_API_KEY}"
+    environment: practice # practice | live
+    base_url: "https://stream-fxpractice.oanda.com"
+
+  alpaca:
+    api_key: "${ALPACA_API_KEY}"
+    secret_key: "${ALPACA_SECRET_KEY}"
+
+  newsapi:
+    api_key: "${NEWSAPI_KEY}"
+
+  finnhub:
+    api_key: "${FINNHUB_KEY}"
+
+# Technical Analysis settings
+technical_analysis:
+  indicators:
+    rsi_period: 14
+    macd_fast: 12
+    macd_slow: 26
+    macd_signal: 9
+    bbands_period: 20
+    bbands_std: 2
+    ema_periods: [9, 21, 50, 200]
+    atr_period: 14
+    stoch_period: 14
+    ichimoku_conversion: 9
+    ichimoku_base: 26
+    ichimoku_span_b: 52
+
+# Strategy settings
+strategy:
+  confidence_threshold: 0.75
+  multi_timeframe_enabled: true
+  trend_following:
+    ema_fast: 9
+    ema_slow: 21
+    rsi_filter: true
+    rsi_oversold: 30
+    rsi_overbought: 70
+  mean_reversion:
+    bbands_squeeze_threshold: 0.15
+    rsi_extremes: [20, 80]
+  breakout:
+    lookback_period: 20
+    volume_threshold: 1.5
+
+# ML/RL settings
+ml:
+  model_type: ensemble # ensemble | xgboost | random_forest | rl
+  retrain_every_n_trades: 500
+  confidence_threshold: 0.75
+  test_size: 0.2
+  validation_size: 0.1
+
+  # Ensemble models
+  ensemble:
+    use_random_forest: true
+    use_xgboost: true
+    xgboost_params:
+      max_depth: 6
+      learning_rate: 0.1
+      n_estimators: 100
+
+  # Reinforcement Learning (PPO)
+  rl:
+    algorithm: PPO
+    learning_rate: 0.0003
+    n_steps: 2048
+    batch_size: 64
+    n_epochs: 10
+    gamma: 0.99
+    gae_lambda: 0.95
+
+# Backtesting settings
+backtest:
+  min_years: 3
+  walk_forward_periods: 12
+  max_drawdown_threshold: 0.2
+  min_sharpe_threshold: 1.5
+  min_win_rate_threshold: 0.60
+
+# Performance tracking
+performance_tracking:
+  log_trades: true
+  log_path: data/trade_logs
+  monte_carlo_simulations: 1000
+  weekly_review_enabled: true
+  self_improvement_enabled: true
+
+# Sentiment & News
+sentiment:
+  enable_sentiment_analysis: true
+  enable_economic_calendar: true
+  pause_before_news_minutes: 30
+  pause_after_news_minutes: 30
+  high_impact_events:
+    - NFP
+    - CPI
+    - FOMC
+    - ECB
+    - BOE
+    - BOJ
+    - RBA
+    - RBNZ
+  news_source: newsapi # newsapi | finnhub
+
+# Logging
+logging:
+  level: INFO # DEBUG | INFO | WARNING | ERROR | CRITICAL
+  log_file: logs/bot.log
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Risk Management
+risk_manager:
+  hard_stop_loss_enabled: true
+  trailing_stop_loss_enabled: true
+  trailing_stop_activates_at_r: 1.5 # Activate when 1.5R in profit
+  trailing_stop_distance_r: 0.5 # Trail by 0.5R
+  max_correlation_check: true
+
+# Docker (if using containerization)
+docker:
+  postgres_host: postgres
+  postgres_port: 5432
+  postgres_db: forex_bot
+  redis_host: redis
+  redis_port: 6379
+
+# Webhook notifications (optional)
+webhooks:
+  enable_Discord: false
+  discord_webhook_url: "${DISCORD_WEBHOOK_URL}"
+  enable_telegram: false
+  telegram_token: "${TELEGRAM_TOKEN}"
+  telegram_chat_id: "${TELEGRAM_CHAT_ID}"

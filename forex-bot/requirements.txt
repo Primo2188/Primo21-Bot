@@ -1,0 +1,65 @@
+# Core dependencies
+python-dateutil==2.8.2
+pytz==2024.1
+
+# Data & API
+pandas==2.1.4
+numpy==1.24.3
+sqlalchemy==2.0.23
+aiohttp==3.9.1
+requests==2.31.0
+v20==20.30.0
+alpaca-trade-api==3.1.0
+
+# Technical Analysis
+ta-lib==0.4.27
+talib-bin==0.4.27
+
+# ML & AI
+scikit-learn==1.3.2
+xgboost==2.0.3
+stable-baselines3==2.2.1
+transformers==4.35.2
+torch==2.1.2
+numpy-financial==1.0.0
+
+# NLP & Sentiment
+nltk==3.8.1
+textblob==0.17.1
+newsapi==1.1.0
+
+# Web Dashboard
+fastapi==0.111.0
+streamlit==1.36.0
+plotly==5.18.0
+pydantic==2.5.0
+uvicorn==0.27.0
+python-dotenv==1.0.1
+
+# Database
+psycopg2-binary==2.9.9
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+responses==0.24.1
+
+# Logging & Monitoring
+python-json-logger==2.0.7
+loguru==0.7.2
+
+# Utilities
+pyyaml==6.0.1
+python-dateutil==2.8.2
+tqdm==4.66.1
+pyotp==2.9.0
+
+# Development
+black==23.12.0
+flake8==6.1.0
+mypy==1.7.1
+isort==5.13.2
+
+# Docker (optional)
+docker==7.0.0
